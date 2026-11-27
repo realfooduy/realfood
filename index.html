@@ -274,9 +274,9 @@ html,body{height:100%;font-family:var(--f);background:var(--black);color:var(--t
       <div class="sect-sub">Elegi los dias y la cantidad</div>
       <div id="avisoHorario">El lunes se puede pedir hasta el domingo a las 17:00. El resto hasta las 12:00 del dia anterior.</div>
       <div class="pricing-banner">
-        <div class="price-opt"><div class="val"><sup>$</sup>330</div><div class="desc">por vianda<br>1-2 dias</div></div>
+        <div class="price-opt"><div class="val"><sup>$</sup>350</div><div class="desc">por vianda<br>1-2 dias</div></div>
         <div class="price-divider"></div>
-        <div class="price-opt"><div class="val"><sup>$</sup>290</div><div class="desc">por vianda<br>3+ dias</div></div>
+        <div class="price-opt"><div class="val"><sup>$</sup>320</div><div class="desc">por vianda<br>3+ dias</div></div>
         <div class="price-note">El precio baja automaticamente si pedis 3 o mas dias por semana.</div>
       </div>
       <div class="week-grid" id="weekGrid"></div>
@@ -420,8 +420,8 @@ html,body{height:100%;font-family:var(--f);background:var(--black);color:var(--t
     <div class="field" style="margin-top:14px">
       <label>Precio por vianda</label>
       <select id="precioPedidoAdmin" style="border:1px solid var(--bdr);border-radius:var(--r1);padding:9px;font-family:var(--f);font-size:14px;width:100%;background:var(--black3);color:var(--t1)">
-        <option value="290">$290 (3+ dias)</option>
-        <option value="330">$330 (1-2 dias)</option>
+        <option value="320">$320 (3+ dias)</option>
+        <option value="350">$350 (1-2 dias)</option>
       </select>
     </div>
     <button class="btn-primary green-btn" style="margin-top:8px" onclick="guardarPedidoManual()">Guardar pedidos</button>
@@ -464,22 +464,22 @@ var SUPABASE_URL = 'https://ajnkrzzrbdmcjgprrpog.supabase.co';
 var SUPABASE_KEY = 'sb_publishable_BDX9V683USRKGmj6wHNbNw_pMi1SaoG';
 var ADMIN_EMAIL  = 'contactorealfood@gmail.com';
 var RIDER_EMAIL  = 'soyelrider@gmail.com';
-var PRECIO_NORMAL = 330;
-var PRECIO_DESC   = 290;
+var PRECIO_NORMAL = 350;
+var PRECIO_DESC   = 320;
 var UMBRAL_DESC   = 3;
 
 // ══════════════════════════════════════
 // MENU ACTIVO — semana5 = 1 al 5 junio
 // Para cambiar: actualizar dias y semana_key
 // ══════════════════════════════════════
-var SEMANA_KEY   = 'semana30';
-var SEMANA_LABEL = 'Semana del 23 al 27 de noviembre';
+var SEMANA_KEY   = 'semana31';
+var SEMANA_LABEL = 'Semana del 30 de noviembre al 4 de diciembre';
 var MENU_DIAS = {
-  'Lunes':     { fecha:'Lunes 23/11',  plato:'Salteado de solomillo con verduras y quinoa' },
-  'Martes':    { fecha:'Martes 24/11', plato:'Pollo salteado con verduras, papa y huevo duro' },
-  'Miercoles': { fecha:'Miercoles 25/11',plato:'Pastel de carne con pure de boniato' },
-  'Jueves':    { fecha:'Jueves 26/11', plato:'Zapallitos rellenos con arroz integral' },
-  'Viernes':   { fecha:'Viernes 27/11',plato:'Milanesa de carne con pure de papa y brocoli' }
+  'Lunes':     { fecha:'Lunes 30/11',  plato:'Hamburguesas con revuelto de zapallitos y papines enmantecados' },
+  'Martes':    { fecha:'Martes 1/12', plato:'Pastel de bondiola braseado en cerveza negra con pure de boniato' },
+  'Miercoles': { fecha:'Miercoles 2/12',plato:'Pollo a la plancha con arroz integral y remolacha y zanahoria' },
+  'Jueves':    { fecha:'Jueves 3/12', plato:'Matambre con pure de papa' },
+  'Viernes':   { fecha:'Viernes 4/12',plato:'Milanesas de pollo con quinoa y remolacha' }
 };
 var DIAS = ['Lunes','Martes','Miercoles','Jueves','Viernes'];
 
@@ -909,21 +909,21 @@ var SEMANA26_FECHAS={'Lunes':'L 26/10','Martes':'M 27/10','Miercoles':'X 28/10',
 var SEMANA27_FECHAS={'Lunes':'L 2/11','Martes':'M 3/11','Miercoles':'X 4/11','Jueves':'J 5/11','Viernes':'V 6/11'};
 var SEMANA28_FECHAS={'Lunes':'L 9/11','Martes':'M 10/11','Miercoles':'X 11/11','Jueves':'J 12/11','Viernes':'V 13/11'};
 var SEMANA29_FECHAS={'Lunes':'L 16/11','Martes':'M 17/11','Miercoles':'X 18/11','Jueves':'J 19/11','Viernes':'V 20/11'};
-var SEMANA30_FECHAS={'Lunes':'L 23/11','Martes':'M 24/11','Miercoles':'X 25/11','Jueves':'J 26/11','Viernes':'V 27/11'};
+var SEMANA31_FECHAS={'Lunes':'L 30/11','Martes':'M 1/12','Miercoles':'X 2/12','Jueves':'J 3/12','Viernes':'V 4/12'};
 
 function loadAdminStats(){
-  sb.from('pedidos').select('cantidad,dia_semana,semana_key').eq('semana_key','semana30').then(function(res){
+  sb.from('pedidos').select('cantidad,dia_semana,semana_key').eq('semana_key','semana31').then(function(res){
     var todos=res.data||[];
     var html='';
     DIAS.forEach(function(dia){
       var cant=todos.filter(function(p){ return normDia(p.dia_semana)===normDia(dia); }).reduce(function(s,p){ return s+p.cantidad; },0);
-      var lbl=SEMANA30_FECHAS[dia]||dia;
-      html+='<div class="stat-card" id="stat-'+dia+'" onclick="adminTabSemana(\''+dia+'\',\'semana30\')" >';
+      var lbl=SEMANA31_FECHAS[dia]||dia;
+      html+='<div class="stat-card" id="stat-'+dia+'" onclick="adminTabSemana(\''+dia+'\',\'semana31\')" >';
       html+='<div class="stat-val">'+cant+'</div><div class="stat-lbl">'+lbl+'</div></div>';
     });
     var total=todos.reduce(function(s,p){ return s+p.cantidad; },0);
-    html+='<div class="stat-card stat-total" style="cursor:pointer" onclick="adminTabSemana(\'todos\',\'semana30\')" >';
-    html+='<div class="stat-val">'+total+'</div><div class="stat-lbl">Total Sem.30</div></div>';
+    html+='<div class="stat-card stat-total" style="cursor:pointer" onclick="adminTabSemana(\'todos\',\'semana31\')" >';
+    html+='<div class="stat-val">'+total+'</div><div class="stat-lbl">Total Sem.31</div></div>';
     gi('adminStats').innerHTML=html;
   });
 }
